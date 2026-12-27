@@ -15,6 +15,8 @@ A full-stack e-commerce storefront, internal operations portal, and backend plat
 
 [Features](docs/features.md) · [Architecture](docs/architecture.md) · [Key Decisions](docs/key-decisions.md) · [Reliability & Testing](docs/reliability-and-testing.md)
 
+![TrioA Perfumes Storefront](assets/storefront-hero.png)
+
 ## Role and Ownership
 
 I started with an empty repository and took this to production by myself over 4+ months. That meant owning the database schema, REST API, customer storefront, admin portal, automated tests, CI pipeline, deployment setup, and offsite backups.
@@ -45,6 +47,10 @@ Customers shop on a fast, mobile-first storefront with scent-note search, fixed 
 Staff run the business from a separate admin portal built for dense daily work on laptops. It covers five analytics views (sales, profitability, inventory velocity, payments, and customers) alongside a manual order terminal for WhatsApp, Instagram, Facebook, and phone sales. Returns, promotions, stock adjustments, audit logs, staff accounts, and safe CSV/JSON exports all live in the same workspace.
 
 The `.NET 10` backend coordinates everything on PostgreSQL 16. It handles auth through Clerk, automatic email failover across SMTP providers, server-side conversion tracking for Meta and TikTok, stale cart and unpaid order cleanup, and scheduled offsite backups.
+
+| Admin Analytics (Simulated Staging Data) | Manual Order Terminal (WhatsApp / IG / COD) |
+|---|---|
+| ![Admin Analytics](assets/admin-analytics.png) | ![Manual Order Terminal](assets/admin-order-terminal.png) |
 
 More detail on each module is in [docs/features.md](docs/features.md).
 
