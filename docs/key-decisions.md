@@ -2,6 +2,12 @@
 
 The TrioA repository keeps 9 architecture decision records covering the main tradeoffs I ran into during the build. Here is the short version of each one, with internal code names and client-specific rules stripped out.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/order-lifecycle-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/order-lifecycle-light.png" />
+  <img alt="Order Lifecycle and Atomic Checkout Flow" src="../assets/order-lifecycle-dark.png" width="100%" />
+</picture>
+
 ## 1. Discovery Sets, Curated Bundles, and Margin Accounting
 
 Problem: The brand sells fixed curated bundles and custom Discovery Sets where shoppers pick distinct testers for one box price. Those testers are real physical stock. They can't be bought individually, and bundle discounts shouldn't distort product-level profit reports.
