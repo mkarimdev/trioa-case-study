@@ -14,6 +14,14 @@ The public site focuses on fast mobile browsing, simple scent discovery, and low
 - **Account area:** Order history, saved addresses, Clerk profile management, and a live order tracking view showing payment instructions, printable receipts, cancellation requests, and WhatsApp support links.
 - **Bilingual pages and SEO:** Story, shipping, returns, privacy, and terms pages ship in both English and Arabic with RTL styling. Sitemaps and robots rules switch behavior automatically between staging and production.
 
+| Catalog & Note Filtering | Discovery Set Builder |
+| --- | --- |
+| ![Storefront catalog with scent-note filtering](../assets/storefront-catalog.png) | ![Custom Discovery Set slot builder](../assets/storefront-discovery.png) |
+
+<p align="center">
+  <img src="../assets/storefront-mobile.png" alt="Mobile storefront view" width="300" />
+</p>
+
 ## Admin Operations Portal (25 Routes)
 
 Staff run daily work from a separate, denser workspace designed for laptop screens, with both light and scoped dark modes.
@@ -30,6 +38,8 @@ Five analytics views use Cairo-timezone date presets built to stay accurate acro
 - **Payments** break down cash collected, outstanding receivables, payment method shares, and the deposit conversion and forfeiture funnel.
 - **Customers** show buyer counts, repeat rates, net lifetime value, average order value, and address histories.
 
+![Admin operations overview dashboard](../assets/admin-overview.png)
+
 ### Orders, Manual POS, and Returns
 
 Plenty of Egyptian orders still happen in chat or on the phone. The admin portal includes a manual order terminal for WhatsApp, Instagram, Facebook, phone, and direct staff entry. While staff add bottles, curated bundles, or custom Discovery Sets, a live server quote computes totals, shipping, promotions, and deposits before submission. It also handles self-pickup orders and backdated order entry when staff catch up on offline logs.
@@ -43,6 +53,8 @@ Returns and exchanges follow their own tracked flow for refunds, exchanges, and 
 - Catalog screens manage products, variants, brands, olfactory note lists, curated bundles, Discovery Sets, and ordered image galleries. A two-tier delete guard archives items tied to past orders or stock movements so history stays intact, while letting unused drafts be removed cleanly.
 - The promotion builder supports automatic rules and coupon codes (including bulk random code batches) across percentage or fixed discounts, free shipping, Buy X Get Y, and spend-tier ladders targeting six catalog dimensions. Staff can dry-run draft rules against sample carts in an in-memory simulator before publishing.
 - Inventory tools handle single and atomic batch stock adjustments with mandatory reason codes and checks blocking negative balances. Every change writes to an append-only ledger with unit cost snapshots, reference codes, and staff attribution.
+
+![Admin promotions builder and rules](../assets/admin-promotions.png)
 
 ### Staff, Audit Logs, Settings, and Exports
 
