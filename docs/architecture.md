@@ -4,19 +4,11 @@ TrioA is a monorepo with a headless `.NET 10` REST API and a `Next.js 16` fronte
 
 ## Topology
 
-```mermaid
-flowchart LR
-    Users["Customers & Staff"] --> Edge["Reverse Proxy & TLS"]
-    Edge --> Web["Next.js Web App\n(Storefront + Admin)"]
-    Web -->|"REST / SSR / CSRF"| Api["ASP.NET Core API"]
-    Api --> Db[("PostgreSQL 16")]
-    Api --> Media[("Media Volume")]
-    Web -.-> Clerk["Clerk Auth"]
-    Api -.->|"JWKS + Webhooks"| Clerk
-    Api -.->|"Failover"| Email["SMTP Providers"]
-    Api -.->|"Async Workers"| Pixels["Meta CAPI / TikTok"]
-    Db -.->|"Scheduled"| R2["Offsite Object Storage"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/architecture-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/architecture-light.png" />
+  <img alt="TrioA Perfumes System Architecture" src="../assets/architecture-dark.png" width="100%" />
+</picture>
 
 ## Frontend and API Boundary
 

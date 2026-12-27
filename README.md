@@ -50,41 +50,11 @@ More detail on each module is in [docs/features.md](docs/features.md).
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph Clients["Clients"]
-        Customer["Customer Storefront (Web & Mobile)"]
-        Staff["Operations Staff (Admin Portal)"]
-    end
-
-    subgraph Platform["Containerized Platform"]
-        Web["Next.js Web App (Storefront + Admin)"]
-        Api["ASP.NET Core REST API (5 Background Workers)"]
-        Db[("PostgreSQL 16 (Isolated Prod / Staging)")]
-        Storage[("Persistent Media Volume")]
-    end
-
-    subgraph External["External Services"]
-        Clerk["Clerk (Auth, Webhooks & Staff Sync)"]
-        Email["Multi-Provider SMTP Failover"]
-        Shipping["Regional Shipping Rate Matrix"]
-        Pixels["Meta CAPI & TikTok Events"]
-        Backups["Offsite Object Storage (3-2-1)"]
-    end
-
-    Customer --> Web
-    Staff --> Web
-    Web --> Api
-    Web --> Clerk
-    Api --> Db
-    Api --> Storage
-    Api --> Clerk
-    Api --> Email
-    Api --> Shipping
-    Api --> Pixels
-    Db -.-> Backups
-    Storage -.-> Backups
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.png" />
+  <img alt="TrioA Perfumes System Architecture" src="assets/architecture-dark.png" width="100%" />
+</picture>
 
 See [docs/architecture.md](docs/architecture.md) for the boundaries between frontend, API, database, auth, analytics, and deployment.
 
