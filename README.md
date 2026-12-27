@@ -23,13 +23,11 @@ I started with an empty repository and took this to production by myself over 4+
 
 ## Why Build Custom?
 
-The fair question with any custom store is why the brand didn't just use Shopify or a local hosted builder.
+For a simple catalog, Shopify or a local hosted builder is faster. It gets expensive and messy once you need custom tester boxes pulling from real warehouse stock, Buy X Get Y and spend-tier discounts that hold up on partial refunds, profit and cost tracking, returns, and bilingual English/Arabic pages. On hosted platforms, each of those turns into another paid plugin with separate rules and disconnected data. Local selling widens that gap: orders come in through WhatsApp and Instagram DMs, cash-on-delivery often requires partial deposits, and shipping runs on regional rate tables.
 
-For a simple catalog, a hosted platform is faster. It gets expensive and messy once you need custom tester boxes that pull from real warehouse stock, advanced Buy X Get Y and spend-tier discounts that stay accurate on partial refunds, proper profit and cost tracking, returns handling, and bilingual English/Arabic pages. On hosted platforms, every one of those turns into another paid plugin with separate rules and disconnected data. Local selling makes that gap even wider: most orders come through WhatsApp or Instagram DMs, customers pay partial deposits on cash-on-delivery orders, and shipping depends on regional rate tables.
+Building it custom keeps everything in one codebase. Features that normally live across half a dozen paid add-ons are built in natively, and the brand owns its data without monthly plugin sprawl.
 
-Building it custom put all of those pieces in one codebase. Features that normally live across half a dozen paid add-ons are built in natively, and the brand owns its data outright without monthly plugin sprawl.
-
-Payments, order states, couriers, and shipping calculation are isolated behind clean interfaces. The system handles local transfers, cash on delivery with deposits, and regional shipping rate tables out of the box, and any online payment gateway or live courier API can be plugged in later as a new adapter without rewriting checkout or order logic.
+Payments, order states, couriers, and shipping calculation sit behind clean interfaces. Local transfers, COD with deposits, and regional rate tables work out of the box, and any online payment gateway or live courier API plugs in later as a new adapter without touching checkout or order logic.
 
 ## System Scale
 
