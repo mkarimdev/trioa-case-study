@@ -5,3 +5,8 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Diagram render cache & intermediates
+diagrams/shantell-font.css
+diagrams/*.html
+diagrams/*.svg
