@@ -76,6 +76,6 @@ Result: Honest repeat-buyer metrics, zero ghost accounts, and one order pipeline
 
 Problem: Live orders, ledgers, and product images need to survive a full server loss without risking runaway cloud storage bills.
 
-Approach: I set up 3-2-1 backups keeping rolling database snapshots locally for fast restores while mirroring database dumps and uploaded media to offsite object storage under strict retention and lifecycle rules. Automated alerts report success or failure, and standalone scripts check archive integrity before running atomic restores. Staging data stays excluded.
+Approach: I set up 3-2-1 backups keeping rolling database snapshots locally for fast restores while mirroring database dumps and uploaded media to offsite object storage under strict retention and lifecycle rules. Automated alerts report success or failure, and documented disaster-recovery runbooks govern archive verification and single-transaction restores. Staging data stays excluded.
 
 Result: Fast local recovery, reliable offsite durability, and predictable storage bills.

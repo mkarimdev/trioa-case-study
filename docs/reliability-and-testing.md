@@ -9,15 +9,15 @@ The codebase carries 1,000+ automated test executions across three layers:
 | Layer | Tooling | Scale | Focus |
 |---|---|---|---|
 | Backend unit tests | `xUnit`, `FluentAssertions` | 270+ executions (37 files) | Zero-I/O checks on pricing, promotion splits, bundle cost roll-ups, return math, safe CSV escaping, media rules, timezone boundaries, and DTO parity |
-| Backend integration and guardrails | `WebApplicationFactory`, PostgreSQL 16, `Respawn` | 420+ executions (61 files) | Clean database resets between tests covering checkout concurrency, rate limits, idempotency, Clerk JWT and webhook checks, SMTP failover, magic-byte uploads, analytics, and manual orders |
+| Backend integration and guardrails | `WebApplicationFactory`, PostgreSQL 18, `Respawn` | 420+ executions (62 files) | Clean database resets between tests covering checkout concurrency, rate limits, idempotency, Clerk JWT fail-fast and webhook checks, SMTP failover, magic-byte uploads, analytics, and manual orders |
 | Frontend unit and component tests | `Vitest`, `jsdom` | 350 cases (56 files) | Browser pixels and attribution, cart drawer, promotions UI, checkout flow, order timelines, API clients, and admin tools |
 | End-to-end scaffold | `Playwright` | 1 smoke spec | Ready for broader full-stack browser journeys on staging |
 
 Two integration suites act as automated architecture checks. Reflection tests catch background workers injecting scoped DB contexts, credential interpolation in logs, broken middleware ordering, transactions missing execution strategies, enums drifting from database check constraints, internal integer IDs leaking in promotion DTOs, and admin controllers returning raw entities or untyped objects.
 
-## Frontend Guardrails (36 Checks)
+## Frontend Guardrails (41 Checks)
 
-Alongside TypeScript and ESLint, the frontend runs 36 scripts in CI:
+Alongside TypeScript and ESLint, the frontend runs 41 synthetic guardrail and layout checks in CI:
 
 - Six static checks enforce design tokens (blocking blur utilities, ad-hoc colors, raw unstyled inputs, and unsafe locale dates), asset hygiene, plain-language customer copy (no pretentious fluff or buzzwords), square image ratios, and a file-size ratchet that caps new files and only lets older large ones shrink.
 - Three meta-checks plant fake violations to confirm scanners actually fail, block deprecated auth imports, and ban hardcoded support contact env vars.
@@ -35,7 +35,7 @@ Alongside TypeScript and ESLint, the frontend runs 36 scripts in CI:
 
 ## CI/CD and Releases
 
-GitHub Actions runs on pushes and pull requests with concurrency cancellation, a live PostgreSQL 16 container, and cached browsers for layout tests. Brand guardrails run every time. Pull requests targeting production always execute the full blocking suite, while staging uses path-tiered runs so small edits stay fast.
+GitHub Actions runs on pushes and pull requests with concurrency cancellation, a live PostgreSQL 18 container, Compose validation, release script tests, and cached browsers for layout tests. Brand guardrails run every time. Pull requests targeting production always execute the full blocking suite, while staging uses path-tiered runs so small edits stay fast.
 
 A pre-commit hook stops accidental commits directly on production branches. A release helper checks git cleanliness and tag history, bumps versions across backend and frontend manifests together, builds the changelog from Conventional Commits, and opens promotion PRs and tagged releases. A small helper manages isolated git worktrees cleanly across Windows and Unix.
 
@@ -53,4 +53,4 @@ Auth emails stay isolated with Clerk so order traffic never competes with sign-i
 
 An automated scraper refreshes the regional carrier rate matrix across Egyptian governorates and weight tiers using retry backoff and incremental caching. At runtime, the API keeps the matrix in memory for instant checkout quotes.
 
-Backups follow a 3-2-1 layout: live production database and media volume, capped local rolling database snapshots for quick restores, and offsite object storage mirroring both dumps and uploaded media under automated lifecycle pruning. Alerts fire on success and failure, and standalone shell scripts verify archive integrity before running interactive, single-transaction restores. Staging's synthetic data stays out of production backups.
+Backups follow a 3-2-1 layout: live production database and media volume, capped local rolling database snapshots for quick restores, and offsite object storage mirroring both dumps and uploaded media under automated lifecycle pruning. Alerts fire on success and failure, and documented disaster-recovery runbooks cover archive verification and atomic restores. Staging's synthetic data stays out of production backups.

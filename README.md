@@ -8,7 +8,7 @@ A full-stack e-commerce storefront, internal operations portal, and backend plat
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white)
+![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=flat&logo=docker&logoColor=white)
 
 > High-level engineering summary of a live commercial system. Source code, credentials, and client business rules are private.
@@ -35,7 +35,7 @@ Payments, order states, couriers, and shipping calculation sit behind clean inte
 |---|---|
 | Backend API | `.NET 10` REST API with 29 controllers, 150+ endpoints, 28 database entities, 30 migrations, 90+ domain services, and 5 background workers |
 | Web Application | `Next.js 16` + `React 19` + `Tailwind CSS v4` with 46 pages (21 storefront, 25 admin) and 220+ UI components |
-| Testing & Checks | 1,000+ automated tests across backend unit, PostgreSQL integration, and frontend suites, plus 36 frontend guardrail and browser layout checks |
+| Testing & Checks | 1,000+ automated tests across backend unit, PostgreSQL integration, and frontend suites, plus 41 frontend guardrail and browser layout checks |
 | Operations & Docs | 9 architecture decision records, path-tiered GitHub Actions CI, automated releases, and 3-2-1 offsite backups |
 
 ## What It Does
@@ -44,7 +44,7 @@ Customers shop on a fast, mobile-first storefront with scent-note search, fixed 
 
 Staff run the business from a separate admin portal built for dense daily work on laptops. It covers five analytics views (sales, profitability, inventory velocity, payments, and customers) alongside a manual order terminal for WhatsApp, Instagram, Facebook, and phone sales. Returns, promotions, stock adjustments, audit logs, staff accounts, and safe CSV/JSON exports all live in the same workspace.
 
-The `.NET 10` backend coordinates everything on PostgreSQL 16. It handles auth through Clerk, automatic email failover across SMTP providers, server-side conversion tracking for Meta and TikTok, stale cart and unpaid order cleanup, and scheduled offsite backups.
+The `.NET 10` backend coordinates everything on PostgreSQL 18. It handles auth through Clerk, failover-ready transactional email across SMTP providers, server-side conversion tracking for Meta and TikTok, stale cart and unpaid order cleanup, and scheduled offsite backups.
 
 | Admin Analytics (Simulated Staging Data) | Manual Order Terminal (WhatsApp / IG / COD) |
 |---|---|
@@ -68,9 +68,9 @@ See [docs/architecture.md](docs/architecture.md) for the boundaries between fron
 |---|---|---|
 | Backend | `.NET 10`, ASP.NET Core, EF Core | Strong typing, predictable speed, solid relational mapping, and native background workers |
 | Frontend | `Next.js 16`, `React 19`, `TypeScript`, `Tailwind CSS v4` | Good SEO and server rendering for catalog pages, shared UI pieces, and strict types against the API |
-| Database | `PostgreSQL 16` | Reliable constraints, row-level locking under concurrent checkouts, and honest accounting ledgers |
-| Identity | `Clerk` | Offloads password storage, MFA, and session rotation while keeping internal keys decoupled |
-| Email | Multi-provider SMTP (`MailKit`) | Fails over automatically with a circuit breaker so one relay outage doesn't drop mail |
+| Database | `PostgreSQL 18` | Reliable constraints, row-level locking under concurrent checkouts, and honest accounting ledgers |
+| Identity | `Clerk` | Offloads password storage, auth emails, and session rotation while keeping internal keys decoupled |
+| Email | Multi-provider SMTP (`MailKit`) | Failover-ready circuit breaker for transactional commerce mail; Clerk isolates auth emails |
 | Testing | `xUnit`, `Respawn`, `Vitest`, `Playwright` | Fast unit tests, real PostgreSQL integration resets, and headless browser layout checks |
 | Deployment | `Docker`, `Coolify`, `Traefik` TLS, Cloudflare R2 | Non-root containers, separated staging and production, and bounded offsite backups |
 
@@ -86,7 +86,7 @@ Here are a few of the practical issues that drove the design. All 9 decision rec
 
 ## Testing and Operations
 
-The test suite runs against real PostgreSQL 16 containers in GitHub Actions, resets state cleanly between tests, and checks brand and design rules on every pull request. Production deploys are always gated by the full suite, while staging uses path-tiered runs to stay fast. Details live in [docs/reliability-and-testing.md](docs/reliability-and-testing.md).
+The test suite runs against real PostgreSQL 18 containers in GitHub Actions, resets state cleanly between tests, and checks brand and design rules on every pull request. Production deploys are always gated by the full suite, while staging uses path-tiered runs to stay fast. Details live in [docs/reliability-and-testing.md](docs/reliability-and-testing.md).
 
 ## Commercial and IP Notice
 

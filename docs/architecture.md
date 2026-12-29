@@ -1,6 +1,6 @@
 # Architecture Overview
 
-TrioA is a monorepo with a headless `.NET 10` REST API and a `Next.js 16` frontend serving both the storefront and admin portal, backed by `PostgreSQL 16` inside Docker containers.
+TrioA is a monorepo with a headless `.NET 10` REST API and a `Next.js 16` frontend serving both the storefront and admin portal, backed by `PostgreSQL 18` inside Docker containers.
 
 ## Topology
 
@@ -33,7 +33,7 @@ Clerk handles authentication so the system never stores passwords, OTP codes, or
 
 ## Data Integrity and Concurrency
 
-PostgreSQL 16 holds 28 core entities across 30 migrations. Key records use a three-tier ID scheme: internal integer keys for compact joins and provider independence, non-enumerable prefixed ULIDs on API routes, and readable codes on invoices, receipts, and stock adjustments.
+PostgreSQL 18 holds 28 core entities across 30 migrations. Key records use a three-tier ID scheme: internal integer keys for compact joins and provider independence, non-enumerable prefixed ULIDs on API routes, and readable codes on invoices, receipts, and stock adjustments.
 
 Product variants use optimistic row versioning. Critical writes (checkout, batch stock updates, cancellations, exchanges, promotion redemptions) wrap explicit transactions inside execution strategies and lock rows in ascending ID order to avoid deadlocks.
 
@@ -59,4 +59,4 @@ Both interfaces live in one Next.js app under separate design guides. The storef
 
 ## Environments and Deployment
 
-Both the API and web frontend build into multi-stage, non-root Docker images with health checks. Production and staging sit behind a reverse proxy with automated TLS, each wired to its own isolated PostgreSQL database. Staging runs synthetic traffic behind HTTP basic auth and `noindex` headers so test data never touches production records, backups, or ad pixels.
+Both the API and web frontend build into multi-stage, non-root Docker images with health checks and explicit container memory ceilings. Production and staging sit behind Cloudflare edge routing and a reverse proxy with automated TLS, each wired to its own isolated PostgreSQL database. Staging runs synthetic traffic behind HTTP basic auth and `noindex` headers so test data never touches production records, backups, or ad pixels.
